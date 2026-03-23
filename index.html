@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHSREVAMP — Digital Proposal by Daniel Sim</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8963E;
+    --gold-light: #E8B86D;
+    --cream: #FAF7F2;
+    --dark: #0E0C09;
+    --dark2: #1A1713;
+    --dark3: #252118;
+    --text: #F0EBE1;
+    --text-muted: #9E9080;
+    --accent: #D4622A;
+    --green: #4A7C59;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(14,12,9,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(200,150,62,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200,150,62,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 50%, rgba(212,98,42,0.06) 0%, transparent 60%),
+      linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(200,150,62,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,150,62,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,150,62,0.1);
+    border: 1px solid rgba(200,150,62,0.3);
+    padding: 0.4rem 1.2rem;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:none} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes slideLeft { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:none} }
+
+  .hero-eyebrow {
+    position: relative;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-title .gold { color: var(--gold); }
+  .hero-title .line-two { 
+    display: block;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.7em;
+  }
+
+  .hero-sub {
+    position: relative;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-actions {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,150,62,0.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(240,235,225,0.2);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: relative;
+    display: flex;
+    gap: 4rem;
+    margin-top: 6rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(200,150,62,0.15);
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* SECTION WRAPPER */
+  section {
+    padding: 7rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* MARKET SECTION */
+  .market-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,150,62,0.1);
+    border-bottom: 1px solid rgba(200,150,62,0.1);
+    padding: 7rem 0;
+  }
+
+  .market-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .market-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .market-card {
+    background: var(--dark3);
+    border: 1px solid rgba(200,150,62,0.12);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .market-card:hover { border-color: rgba(200,150,62,0.4); transform: translateY(-3px); }
+
+  .market-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .market-card:hover::after { transform: scaleX(1); }
+
+  .market-card .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .market-card .card-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  .market-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(200,150,62,0.08) 0%, transparent 60%); }
+
+  .market-text p {
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .highlight-bar {
+    background: rgba(200,150,62,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* PROBLEM / OPPORTUNITY */
+  .opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .opp-card {
+    background: var(--dark2);
+    border: 1px solid rgba(240,235,225,0.06);
+    padding: 2.2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .opp-card:hover { border-color: rgba(200,150,62,0.3); }
+
+  .opp-icon {
+    width: 44px; height: 44px;
+    background: rgba(200,150,62,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .opp-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .opp-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* FEATURES — BIG */
+  .features-section { background: var(--dark); }
+
+  .features-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+
+  .feature-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(200,150,62,0.15);
+    margin-bottom: 3rem;
+    overflow-x: auto;
+  }
+
+  .ftab {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .ftab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .ftab:hover { color: var(--text); }
+
+  .ftab-content { display: none; }
+  .ftab-content.active { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; animation: fadeIn 0.4s ease; }
+
+  .feature-list { list-style: none; }
+  .feature-list li {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(240,235,225,0.06);
+    transition: all 0.2s;
+  }
+
+  .feature-list li:hover { padding-left: 0.5rem; }
+
+  .feat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    min-width: 24px;
+    padding-top: 0.15rem;
+  }
+
+  .feat-info h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .feat-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .feat-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    background: rgba(200,150,62,0.15);
+    color: var(--gold);
+    border-radius: 2px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .feature-mockup {
+    background: var(--dark2);
+    border: 1px solid rgba(200,150,62,0.12);
+    padding: 2rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .mockup-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,150,62,0.1);
+  }
+
+  .mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .mockup-dot.r { background: #ff5f57; }
+  .mockup-dot.y { background: #febc2e; }
+  .mockup-dot.g { background: #28c840; }
+  .mockup-url {
+    flex: 1;
+    background: rgba(200,150,62,0.06);
+    border: 1px solid rgba(200,150,62,0.1);
+    padding: 0.3rem 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+  }
+
+  /* AI FEATURES SECTION */
+  .ai-section {
+    background: linear-gradient(135deg, var(--dark2) 0%, rgba(14,12,9,0.9) 100%);
+    border-top: 1px solid rgba(200,150,62,0.1);
+    border-bottom: 1px solid rgba(200,150,62,0.1);
+    padding: 7rem 0;
+  }
+
+  .ai-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+  .ai-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,150,62,0.1);
+    margin-top: 4rem;
+    border: 1px solid rgba(200,150,62,0.1);
+  }
+
+  .ai-feat {
+    background: var(--dark2);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+  }
+
+  .ai-feat:hover { background: var(--dark3); }
+
+  .ai-feat-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .ai-feat h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .ai-feat p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .ai-pill {
+    display: inline-block;
+    background: rgba(74,124,89,0.15);
+    border: 1px solid rgba(74,124,89,0.4);
+    color: #7CBF95;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.7rem;
+    margin-top: 1rem;
+  }
+
+  /* PACKAGES */
+  .packages-section {
+    padding: 7rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .package-card {
+    background: var(--dark2);
+    border: 1px solid rgba(200,150,62,0.12);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .package-card:hover { transform: translateY(-6px); border-color: rgba(200,150,62,0.4); }
+
+  .package-card.featured {
+    border: 2px solid var(--gold);
+    background: linear-gradient(160deg, rgba(200,150,62,0.08) 0%, var(--dark2) 50%);
+  }
+
+  .pkg-badge {
+    position: absolute;
+    top: -1px; right: 2rem;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.8rem;
+    font-weight: 700;
+  }
+
+  .pkg-tier {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .pkg-tagline {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .pkg-price {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,150,62,0.12);
+  }
+
+  .pkg-price .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .pkg-price .period {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 0.3rem;
+  }
+
+  .pkg-features {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 2rem;
+  }
+
+  .pkg-features li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .pkg-features li::before {
+    content: '—';
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .pkg-features li.highlight {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .pkg-cta {
+    width: 100%;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 1px solid rgba(200,150,62,0.3);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .pkg-cta:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .package-card.featured .pkg-cta { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .package-card.featured .pkg-cta:hover { background: var(--gold-light); }
+
+  /* ROI CALCULATOR */
+  .roi-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,150,62,0.1);
+    border-bottom: 1px solid rgba(200,150,62,0.1);
+    padding: 7rem 0;
+  }
+
+  .roi-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; align-items: start; }
+
+  .roi-controls { display: flex; flex-direction: column; gap: 2rem; }
+
+  .roi-slider-group { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .roi-slider-group label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .roi-slider-group label span { color: var(--gold); font-weight: 700; }
+
+  input[type=range] {
+    width: 100%;
+    height: 2px;
+    background: rgba(200,150,62,0.2);
+    outline: none;
+    border: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+  .roi-result {
+    background: var(--dark3);
+    border: 1px solid rgba(200,150,62,0.15);
+    padding: 2.5rem;
+  }
+
+  .roi-metric {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,150,62,0.08);
+  }
+
+  .roi-metric:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .roi-metric-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .roi-metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .roi-metric-value.green { color: #7CBF95; }
+
+  /* TIMELINE */
+  .timeline {
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    padding-left: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 9px;
+    top: 4px;
+    width: 14px; height: 14px;
+    background: var(--dark);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .timeline-week {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 60px;
+    padding-top: 0.1rem;
+  }
+
+  .timeline-info h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* SEO SECTION */
+  .seo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .seo-card {
+    padding: 2rem;
+    border: 1px solid rgba(200,150,62,0.1);
+    background: var(--dark2);
+    transition: all 0.3s;
+  }
+
+  .seo-card:hover { border-color: rgba(200,150,62,0.35); }
+
+  .seo-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .seo-card ul { list-style: none; }
+
+  .seo-card ul li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(200,150,62,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 300;
+  }
+
+  .seo-card ul li::before {
+    content: '↗';
+    color: var(--gold);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* CTA FINAL */
+  .final-cta {
+    background: linear-gradient(135deg, rgba(200,150,62,0.08) 0%, var(--dark) 60%);
+    border-top: 1px solid rgba(200,150,62,0.2);
+    padding: 10rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'DHSREVAMP';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(200,150,62,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .final-cta p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .final-cta .actions { position: relative; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,150,62,0.1);
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* AI DEMO WIDGET */
+  .ai-demo-box {
+    background: var(--dark3);
+    border: 1px solid rgba(200,150,62,0.15);
+    padding: 2rem;
+    margin-top: 3rem;
+  }
+
+  .ai-demo-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,150,62,0.1);
+  }
+
+  .ai-dot { width: 8px; height: 8px; background: #7CBF95; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  .ai-demo-header span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .ai-demo-header strong { color: var(--green); }
+
+  .chat-messages { display: flex; flex-direction: column; gap: 1rem; min-height: 180px; max-height: 300px; overflow-y: auto; }
+
+  .chat-msg {
+    display: flex;
+    gap: 0.8rem;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .chat-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .chat-avatar.user { background: rgba(200,150,62,0.2); color: var(--gold); }
+  .chat-avatar.ai { background: rgba(74,124,89,0.2); color: #7CBF95; }
+
+  .chat-bubble {
+    background: rgba(200,150,62,0.06);
+    border: 1px solid rgba(200,150,62,0.1);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text);
+    max-width: calc(100% - 40px);
+    font-weight: 300;
+  }
+
+  .chat-bubble.ai-bubble {
+    background: rgba(74,124,89,0.06);
+    border-color: rgba(74,124,89,0.15);
+    color: #B8D4C0;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(200,150,62,0.1);
+  }
+
+  .chat-input {
+    flex: 1;
+    background: rgba(200,150,62,0.04);
+    border: 1px solid rgba(200,150,62,0.15);
+    color: var(--text);
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+  }
+
+  .chat-input::placeholder { color: var(--text-muted); }
+  .chat-input:focus { border-color: rgba(200,150,62,0.4); }
+
+  .chat-send {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.7rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .chat-send:hover { background: var(--gold-light); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(200,150,62,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    .market-grid, .features-header, .roi-grid, .opportunity-grid, .packages-grid, .ai-features-grid, .seo-grid { grid-template-columns: 1fr; }
+    .ftab-content.active { grid-template-columns: 1fr; }
+    .market-cards { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DHS<span style="color:var(--text-muted)">REVAMP</span></div>
+  <ul class="nav-links">
+    <li><a href="#market">Market</a></li>
+    <li><a href="#features">Platform</a></li>
+    <li><a href="#ai">AI Features</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#roi">ROI</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">View Packages</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-badge">⬤ Exclusive Proposal · Daniel Sim · DHSREVAMP California</div>
+
+  <p class="hero-eyebrow">Web Platform & Digital Strategy · 2026</p>
+
+  <h1 class="hero-title">
+    Your Business.<br>
+    <span class="gold">Reimagined</span><br>
+    <span class="line-two">Online.</span>
+  </h1>
+
+  <p class="hero-sub">
+    DHSREVAMP deserves more than a website. This is a complete digital revenue engine — built for California's $19.8B renovation market, powered by AI, and engineered to turn browsers into booked projects.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#features" class="btn-primary">Explore the Platform</a>
+    <a href="#roi" class="btn-ghost">Calculate Your ROI</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">$19.8B</span>
+      <span class="stat-label">CA Reno Market</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">90K+</span>
+      <span class="stat-label">Competitors in CA</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4.6%</span>
+      <span class="stat-label">Annual Growth</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">#1</span>
+      <span class="stat-label">Your Target Rank</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET SECTION -->
+<div class="market-section" id="market">
+  <div class="market-inner">
+    <p class="section-tag reveal">Market Intelligence</p>
+    <h2 class="section-title reveal">California Renovation<br>Is Booming — Right Now.</h2>
+
+    <div class="market-grid">
+      <div>
+        <div class="market-cards reveal">
+          <div class="market-card featured">
+            <span class="big-num">$524B</span>
+            <div class="card-label">Projected US renovation & repair spend in early 2026 (Harvard Joint Center for Housing Studies)</div>
+          </div>
+          <div class="market-card">
+            <span class="big-num">$19.8B</span>
+            <div class="card-label">California remodeling market size in 2025</div>
+          </div>
+          <div class="market-card">
+            <span class="big-num">3.4%</span>
+            <div class="card-label">Avg annual growth rate (2020–2025)</div>
+          </div>
+          <div class="market-card">
+            <span class="big-num">$909K</span>
+            <div class="card-label">CA median home price 2025 — homeowners are investing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-text reveal">
+        <p>California leads the nation with over 90,000 remodeling businesses — but most of them have mediocre or nonexistent digital presences. <strong style="color:var(--text)">That's your opening.</strong></p>
+
+        <p>Homeowners in high-cost California markets are entering 2026 investing in their homes like never before. Kitchen revamps, lawn transformations, living room redesigns — bundled projects are trending upward as homeowners consolidate renovations into single coordinated engagements.</p>
+
+        <p>Top ROI categories in 2025 include garage door replacements (268% ROI), exterior improvements, and kitchen upgrades — all core DHSREVAMP service lines.</p>
+
+        <div class="highlight-bar">
+          "Homeowners prefer to consolidate disruption into one coordinated project — that's exactly what DHSREVAMP offers. A full-service, single-point-of-contact revamp experience."
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<section>
+  <p class="section-tag reveal">The Problem We Solve</p>
+  <h2 class="section-title reveal">Why Most Renovation Businesses<br>Leak Revenue Online</h2>
+
+  <div class="opportunity-grid">
+    <div class="opp-card reveal">
+      <div class="opp-icon">🔍</div>
+      <h3>Invisible on Google</h3>
+      <p>Without structured local SEO, schema markup, and Google Business optimization, homeowners never find you — even when you're a mile away.</p>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-icon">📋</div>
+      <h3>No Lead Pipeline</h3>
+      <p>A contact form isn't a CRM. Without automated follow-ups, lead scoring, and nurture sequences, potential jobs disappear.</p>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-icon">💳</div>
+      <h3>Friction at Payment</h3>
+      <p>Clients who want to move fast get slowed by phone tag for deposits. Integrated payments and digital contracts close jobs faster.</p>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-icon">🤖</div>
+      <h3>No AI Advantage</h3>
+      <p>AI-powered chatbots, instant quote estimators, and automated follow-ups are table stakes now. Competitors using them convert 3x more leads.</p>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-icon">📱</div>
+      <h3>No Social Proof Engine</h3>
+      <p>Before/after galleries, review generation, and trust signals directly impact which contractor gets called. Most businesses leave this untouched.</p>
+    </div>
+    <div class="opp-card reveal">
+      <div class="opp-icon">📊</div>
+      <h3>Zero Data Visibility</h3>
+      <p>Without dashboards tracking leads, conversion rates, and revenue by service line, growth decisions are pure guesswork.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM FEATURES -->
+<div id="features" style="background:var(--dark2); border-top:1px solid rgba(200,150,62,0.08); border-bottom:1px solid rgba(200,150,62,0.08);">
+  <section style="max-width:1200px; margin:0 auto;">
+    <div class="features-header">
+      <div>
+        <p class="section-tag reveal">The Platform</p>
+        <h2 class="section-title reveal">Everything DHSREVAMP<br>Needs to Dominate.</h2>
+      </div>
+      <div class="section-sub reveal">
+        Not a template. Not a Wix site. A purpose-built, AI-optimized web platform engineered specifically for California's renovation market.
+      </div>
+    </div>
+
+    <div class="feature-tabs">
+      <button class="ftab active" onclick="showTab('leads')">Lead Generation</button>
+      <button class="ftab" onclick="showTab('seo')">SEO & Visibility</button>
+      <button class="ftab" onclick="showTab('ai')">AI Features</button>
+      <button class="ftab" onclick="showTab('payments')">Payments & CRM</button>
+      <button class="ftab" onclick="showTab('portfolio')">Portfolio & Trust</button>
+    </div>
+
+    <!-- LEADS TAB -->
+    <div id="tab-leads" class="ftab-content active">
+      <ul class="feature-list">
+        <li>
+          <span class="feat-num">01</span>
+          <div class="feat-info">
+            <h4>Smart Lead Capture Forms <span class="feat-badge">AI</span></h4>
+            <p>Multi-step forms that qualify leads by service type, budget, and timeline before they even reach you. Embedded on every page, every service.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feat-num">02</span>
+          <div class="feat-info">
+            <h4>Instant Quote Estimator</h4>
+            <p>Homeowners enter their project details and get an AI-generated ballpark estimate. You get a warm lead with full context. No phone call needed to qualify.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feat-num">03</span>
+          <div class="feat-info">
+            <h4>24/7 AI Chat Widget <span class="feat-badge">AI</span></h4>
+            <p>An always-on chatbot trained on DHSREVAMP services, pricing, portfolio, and FAQs. Books consultations while you sleep.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feat-num">04</span>
+          <div class="feat-info">
+            <h4>Lead Scoring & CRM Dashboard</h4>
+            <p>Every lead is scored by service type, urgency, and budget. Hot leads rise to the top. You focus energy where it converts.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feat-num">05</span>
+          <div class="feat-info">
+            <h4>Automated Email + SMS Nurture</h4>
+            <p>Follow-up sequences that run automatically. New inquiry → instant response → follow-ups at day 1, 3, 7. No lead goes cold.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="feature-mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div>
+          <div class="mockup-dot y"></div>
+          <div class="mockup-dot g"></div>
+          <div class="mockup-url">dhsrevamp.com/free-quote</div>
+        </div>
+        <div style="background:rgba(200,150,62,0.04); border:1px solid rgba(200,150,62,0.1); padding:1.5rem;">
+          <div style="font-size:0.7rem; color:var(--gold); font-family:'Space Mono',monospace; letter-spacing:0.1em; margin-bottom:1rem;">STEP 2 OF 4 — PROJECT DETAILS</div>
+          <p style="font-size:0.85rem; font-weight:500; margin-bottom:1.2rem;">What's the main project?</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1rem;">
+            <div style="border:1px solid var(--gold); padding:0.8rem; font-size:0.75rem; text-align:center; color:var(--gold);">🍳 Kitchen</div>
+            <div style="border:1px solid rgba(200,150,62,0.2); padding:0.8rem; font-size:0.75rem; text-align:center; color:var(--text-muted);">🛁 Bathroom</div>
+            <div style="border:1px solid rgba(200,150,62,0.2); padding:0.8rem; font-size:0.75rem; text-align:center; color:var(--text-muted);">🌿 Lawn</div>
+            <div style="border:1px solid rgba(200,150,62,0.2); padding:0.8rem; font-size:0.75rem; text-align:center; color:var(--text-muted);">🛋 Living Room</div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">Estimated budget range</div>
+          <input type="range" min="5" max="100" value="45" style="margin-bottom:0.3rem;">
+          <div style="font-size:0.7rem; color:var(--gold); font-family:'Space Mono',monospace;">$45,000 – $55,000</div>
+          <div style="margin-top:1.2rem; background:var(--gold); color:var(--dark); text-align:center; padding:0.7rem; font-size:0.75rem; letter-spacing:0.1em; cursor:pointer; font-weight:500;">NEXT — TIMELINE →</div>
+        </div>
+        <div style="margin-top:1rem; font-size:0.7rem; color:var(--text-muted); font-family:'Space Mono',monospace; text-align:center;">✓ Lead auto-routed to CRM · SMS alert sent to Daniel</div>
+      </div>
+    </div>
+
+    <!-- SEO TAB -->
+    <div id="tab-seo" class="ftab-content">
+      <ul class="feature-list">
+        <li><span class="feat-num">01</span><div class="feat-info"><h4>Local SEO Domination</h4><p>City-targeted landing pages for every California market. "Kitchen revamp Los Angeles", "Lawn renovation San Diego" — every search, every city, you're there.</p></div></li>
+        <li><span class="feat-num">02</span><div class="feat-info"><h4>Schema Markup & Rich Results <span class="feat-badge">AI OPT</span></h4><p>Structured data makes DHSREVAMP appear in AI Overviews, Google snippets, and voice search results. Visibility beyond traditional rankings.</p></div></li>
+        <li><span class="feat-num">03</span><div class="feat-info"><h4>Google Business Sync</h4><p>Integrated reviews, service updates, and project photos sync directly to your Google Business Profile — fully automated.</p></div></li>
+        <li><span class="feat-num">04</span><div class="feat-info"><h4>Core Web Vitals Optimized</h4><p>Sub-2-second load times, mobile-first design. Google rewards speed. Your competitors' slow sites are your opportunity.</p></div></li>
+        <li><span class="feat-num">05</span><div class="feat-info"><h4>Content Engine <span class="feat-badge">AI</span></h4><p>AI-generated blog posts, project spotlights, and seasonal tips keep your site fresh — boosting rankings without you writing a word.</p></div></li>
+      </ul>
+      <div class="feature-mockup">
+        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div><div class="mockup-url">google.com/search?q=home+revamp+california</div></div>
+        <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(200,150,62,0.08); padding:1.2rem;">
+          <div style="font-size:0.65rem; color:var(--text-muted); margin-bottom:0.8rem; font-family:'Space Mono',monospace;">GOOGLE SEARCH RESULT</div>
+          <div style="background:rgba(200,150,62,0.06); border:1px solid rgba(200,150,62,0.2); padding:1rem; margin-bottom:0.5rem;">
+            <div style="font-size:0.8rem; color:#8AB4F8; margin-bottom:0.3rem;">dhsrevamp.com</div>
+            <div style="font-size:0.95rem; color:#BDC1C6; font-weight:500; margin-bottom:0.4rem;">DHSREVAMP — California's #1 Home Revamp Specialists</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.5;">Kitchen, living room, lawn & full home revamps across California. Free consultation. Trusted by 200+ homeowners. Book your quote today.</div>
+            <div style="margin-top:0.5rem; display:flex; gap:1rem; font-size:0.7rem; color:#7CBF95;">
+              <span>⭐ 4.9 (127 reviews)</span>
+              <span>📍 California</span>
+              <span>✓ Licensed & Insured</span>
+            </div>
+          </div>
+          <div style="font-size:0.7rem; color:var(--text-muted); font-family:'Space Mono',monospace;">↑ AI OVERVIEW · MAPS PACK · POSITION 1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI TAB -->
+    <div id="tab-ai" class="ftab-content">
+      <ul class="feature-list">
+        <li><span class="feat-num">01</span><div class="feat-info"><h4>AI Project Visualizer</h4><p>Homeowners upload a photo of their kitchen or lawn. The AI shows a visualization of what the revamp could look like. Jaw-dropping conversion tool.</p></div></li>
+        <li><span class="feat-num">02</span><div class="feat-info"><h4>Conversational Quote Bot</h4><p>A trained AI assistant handles the initial consultation — gathering project details, budget, timeline, and preferences in a natural conversation.</p></div></li>
+        <li><span class="feat-num">03</span><div class="feat-info"><h4>Automated Review Requests</h4><p>Post-project completion triggers an AI-personalized SMS/email asking for a Google review. 3x more reviews means 3x more trust signals.</p></div></li>
+        <li><span class="feat-num">04</span><div class="feat-info"><h4>AI Content Generation</h4><p>Weekly blog posts, seasonal tips, and project case studies generated and published automatically to keep Google indexing fresh content.</p></div></li>
+        <li><span class="feat-num">05</span><div class="feat-info"><h4>Smart Follow-Up Intelligence</h4><p>AI detects when a lead is going cold and triggers a re-engagement sequence with a personalized message — or alerts Daniel directly.</p></div></li>
+      </ul>
+      <div class="feature-mockup">
+        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div><div class="mockup-url">dhsrevamp.com — AI Assistant</div></div>
+        <div class="ai-demo-box" style="margin-top:0; border:none; padding:0; background:transparent;">
+          <div class="ai-demo-header" style="border:none; padding:0; margin-bottom:1rem;">
+            <div class="ai-dot"></div>
+            <span><strong>REVAMP AI</strong> · Online</span>
+          </div>
+          <div class="chat-messages" id="demo-chat">
+            <div class="chat-msg"><div class="chat-avatar ai">AI</div><div class="chat-bubble ai-bubble">Hi! I'm the DHSREVAMP assistant. What area of your home are you looking to transform today?</div></div>
+            <div class="chat-msg"><div class="chat-avatar user">U</div><div class="chat-bubble">I want to revamp my kitchen — it feels outdated.</div></div>
+            <div class="chat-msg"><div class="chat-avatar ai">AI</div><div class="chat-bubble ai-bubble">Great choice! Kitchen revamps typically see 60–80% ROI on resale in California. What's your rough budget range — under $20K, $20-50K, or $50K+?</div></div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="demo-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendDemo()">
+            <button class="chat-send" onclick="sendDemo()">SEND →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS TAB -->
+    <div id="tab-payments" class="ftab-content">
+      <ul class="feature-list">
+        <li><span class="feat-num">01</span><div class="feat-info"><h4>Online Deposit Collection</h4><p>Collect 10–30% deposits online at the point of booking. Stripe-powered. Instant. Clients feel committed; you have cash flow.</p></div></li>
+        <li><span class="feat-num">02</span><div class="feat-info"><h4>Digital Contracts & eSign</h4><p>Send project contracts digitally. Clients sign on any device. Legally binding. Fully automated from the CRM dashboard.</p></div></li>
+        <li><span class="feat-num">03</span><div class="feat-info"><h4>Invoice & Milestone Billing</h4><p>Set up payment milestones (deposit, mid-project, completion). Automated reminders. Clients pay on time, every time.</p></div></li>
+        <li><span class="feat-num">04</span><div class="feat-info"><h4>Project Pipeline Dashboard</h4><p>See every lead, quote, active project, and completed job in one dashboard. Know exactly what's in your pipeline and what's coming in.</p></div></li>
+        <li><span class="feat-num">05</span><div class="feat-info"><h4>Client Portal Access</h4><p>Clients log in to see project status, photos, invoices, and message the team. Premium experience that generates referrals.</p></div></li>
+      </ul>
+      <div class="feature-mockup">
+        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div><div class="mockup-url">dhsrevamp.com/dashboard</div></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:0.8rem;">
+          <div style="background:rgba(74,124,89,0.1); border:1px solid rgba(74,124,89,0.2); padding:0.8rem;"><div style="font-size:1.2rem; font-family:'Playfair Display',serif; color:#7CBF95; font-weight:700;">$42,500</div><div style="font-size:0.65rem; color:var(--text-muted); margin-top:0.2rem;">Revenue This Month</div></div>
+          <div style="background:rgba(200,150,62,0.06); border:1px solid rgba(200,150,62,0.12); padding:0.8rem;"><div style="font-size:1.2rem; font-family:'Playfair Display',serif; color:var(--gold); font-weight:700;">8</div><div style="font-size:0.65rem; color:var(--text-muted); margin-top:0.2rem;">Active Projects</div></div>
+          <div style="background:rgba(200,150,62,0.06); border:1px solid rgba(200,150,62,0.12); padding:0.8rem;"><div style="font-size:1.2rem; font-family:'Playfair Display',serif; color:var(--gold); font-weight:700;">14</div><div style="font-size:0.65rem; color:var(--text-muted); margin-top:0.2rem;">New Leads This Week</div></div>
+          <div style="background:rgba(74,124,89,0.1); border:1px solid rgba(74,124,89,0.2); padding:0.8rem;"><div style="font-size:1.2rem; font-family:'Playfair Display',serif; color:#7CBF95; font-weight:700;">4.9★</div><div style="font-size:0.65rem; color:var(--text-muted); margin-top:0.2rem;">Google Rating</div></div>
+        </div>
+        <div style="border:1px solid rgba(200,150,62,0.1); padding:0.8rem;">
+          <div style="font-size:0.65rem; color:var(--text-muted); font-family:'Space Mono',monospace; margin-bottom:0.5rem;">PENDING SIGNATURES</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid rgba(200,150,62,0.06);">
+            <span style="font-size:0.78rem;">Martinez — Kitchen Revamp</span>
+            <span style="font-size:0.65rem; background:rgba(200,150,62,0.15); color:var(--gold); padding:0.15rem 0.5rem; font-family:'Space Mono',monospace;">AWAITING</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0;">
+            <span style="font-size:0.78rem;">Chen — Full Home Revamp</span>
+            <span style="font-size:0.65rem; background:rgba(74,124,89,0.15); color:#7CBF95; padding:0.15rem 0.5rem; font-family:'Space Mono',monospace;">SIGNED ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO TAB -->
+    <div id="tab-portfolio" class="ftab-content">
+      <ul class="feature-list">
+        <li><span class="feat-num">01</span><div class="feat-info"><h4>Before/After Gallery System</h4><p>Stunning side-by-side transformations for every project category. The single most powerful conversion tool for a revamp business. Homeowners see the magic and book.</p></div></li>
+        <li><span class="feat-num">02</span><div class="feat-info"><h4>Project Spotlights with SEO</h4><p>Each project gets its own page: location, service type, timeline, cost range, and client testimonial. Every page indexes on Google.</p></div></li>
+        <li><span class="feat-num">03</span><div class="feat-info"><h4>Automated Review Generation</h4><p>Post-completion, clients receive a tailored SMS from "Daniel at DHSREVAMP" requesting a Google review. Most clients say yes when asked personally.</p></div></li>
+        <li><span class="feat-num">04</span><div class="feat-info"><h4>Trust Badge System</h4><p>License numbers, insurance certificates, BBB accreditation, and California contractor license displayed prominently. Eliminates hesitation.</p></div></li>
+        <li><span class="feat-num">05</span><div class="feat-info"><h4>Social Feed Integration</h4><p>Instagram and Facebook project photos auto-pull into the site gallery. Fresh content, always current, zero extra effort.</p></div></li>
+      </ul>
+      <div class="feature-mockup">
+        <div class="mockup-bar"><div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div><div class="mockup-url">dhsrevamp.com/portfolio</div></div>
+        <div style="margin-bottom:0.8rem;">
+          <div style="font-size:0.65rem; color:var(--gold); font-family:'Space Mono',monospace; letter-spacing:0.1em; margin-bottom:0.6rem;">KITCHEN TRANSFORMATION · LOS ANGELES</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; margin-bottom:0.5rem;">
+            <div style="background:rgba(200,150,62,0.06); border:1px solid rgba(200,150,62,0.1); padding:2rem 1rem; text-align:center;">
+              <div style="font-size:0.6rem; color:var(--text-muted); font-family:'Space Mono',monospace;">BEFORE</div>
+              <div style="font-size:2rem; margin:0.3rem 0;">🏚</div>
+            </div>
+            <div style="background:rgba(74,124,89,0.08); border:1px solid rgba(74,124,89,0.2); padding:2rem 1rem; text-align:center;">
+              <div style="font-size:0.6rem; color:#7CBF95; font-family:'Space Mono',monospace;">AFTER</div>
+              <div style="font-size:2rem; margin:0.3rem 0;">🏡</div>
+            </div>
+          </div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; font-family:'Space Mono',monospace;">Slide to reveal · 3-week project · $38,000</div>
+        </div>
+        <div style="border-top:1px solid rgba(200,150,62,0.1); padding-top:0.8rem; display:flex; align-items:center; gap:0.5rem;">
+          <span style="color:var(--gold);">★★★★★</span>
+          <span style="font-size:0.75rem; color:var(--text-muted); font-style:italic;">"Daniel and team completely transformed our kitchen. Worth every penny." — Sarah M., Pasadena</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AI FEATURES -->
+<div class="ai-section" id="ai">
+  <div class="ai-inner">
+    <p class="section-tag reveal">AI-First Platform</p>
+    <h2 class="section-title reveal">Not Just a Website.<br>An Intelligent Business System.</h2>
+    <p class="section-sub reveal" style="margin-bottom:0;">Every tool below is built into the platform from day one. No third-party subscriptions. No integrations. Just one system that works.</p>
+
+    <div class="ai-features-grid reveal">
+      <div class="ai-feat">
+        <span class="ai-feat-icon">🤖</span>
+        <h3>24/7 Lead Qualifier Bot</h3>
+        <p>Trained on DHSREVAMP services and California market pricing. Answers questions, books consultations, and sends you a complete brief — even at 2am.</p>
+        <div class="ai-pill">LIVE ON SITE</div>
+      </div>
+      <div class="ai-feat">
+        <span class="ai-feat-icon">🎨</span>
+        <h3>AI Room Visualizer</h3>
+        <p>Homeowners upload their kitchen or living room photo. AI generates a revamp concept. The single most powerful trust and conversion feature possible.</p>
+        <div class="ai-pill">UNIQUE FEATURE</div>
+      </div>
+      <div class="ai-feat">
+        <span class="ai-feat-icon">📊</span>
+        <h3>Predictive Lead Scoring</h3>
+        <p>Every inquiry is scored 1–100 based on budget signals, urgency, project type, and engagement. Your energy goes to the leads most likely to close.</p>
+        <div class="ai-pill">BUILT IN</div>
+      </div>
+      <div class="ai-feat">
+        <span class="ai-feat-icon">✍️</span>
+        <h3>Auto Content Publishing</h3>
+        <p>Weekly blog posts and project features are AI-generated based on DHSREVAMP work, automatically optimized for local SEO keywords, and published.</p>
+        <div class="ai-pill">SET & FORGET</div>
+      </div>
+      <div class="ai-feat">
+        <span class="ai-feat-icon">💬</span>
+        <h3>Smart Re-Engagement</h3>
+        <p>Lead went quiet? AI sends a personalized follow-up after 48 hours. Another at day 7. Referencing their specific project, budget, and timeline.</p>
+        <div class="ai-pill">AUTOMATED</div>
+      </div>
+      <div class="ai-feat">
+        <span class="ai-feat-icon">🌐</span>
+        <h3>AI Search Optimized</h3>
+        <p>Structured for Google AI Overviews, ChatGPT search, and voice assistants. When someone asks Siri "best home revamp near me" — DHSREVAMP answers.</p>
+        <div class="ai-pill">AI SEO READY</div>
+      </div>
+    </div>
+
+    <!-- LIVE AI DEMO -->
+    <div class="ai-demo-box reveal" style="margin-top:4rem;">
+      <div class="ai-demo-header">
+        <div class="ai-dot"></div>
+        <span><strong>REVAMP AI</strong> — Live Demo · Try it yourself</span>
+      </div>
+      <div class="chat-messages" id="main-chat">
+        <div class="chat-msg">
+          <div class="chat-avatar ai">AI</div>
+          <div class="chat-bubble ai-bubble">Welcome to DHSREVAMP! I'm your AI assistant. I can help you get a quote, browse our portfolio, or answer any questions about our California home revamp services. What are you looking to transform?</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="main-input" placeholder="Ask about kitchen revamps, pricing, timelines..." onkeydown="if(event.key==='Enter')sendMain()">
+        <button class="chat-send" onclick="sendMain()">SEND →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO STRATEGY -->
+<section>
+  <p class="section-tag reveal">SEO & AI Optimization</p>
+  <h2 class="section-title reveal">Built to Rank.<br>Built to Be Found by AI.</h2>
+  <p class="section-sub reveal">2026 SEO isn't just Google. It's AI Overviews, ChatGPT search, voice assistants, and local pack dominance. DHSREVAMP will own all of it.</p>
+
+  <div class="seo-grid reveal">
+    <div class="seo-card">
+      <h3>Local SEO Domination</h3>
+      <ul>
+        <li>City-specific landing pages (LA, SD, SF, Sacramento)</li>
+        <li>Google Business Profile optimization & sync</li>
+        <li>Maps pack targeting for all service lines</li>
+        <li>Hyper-local keyword strategy</li>
+        <li>NAP consistency across 50+ directories</li>
+      </ul>
+    </div>
+    <div class="seo-card">
+      <h3>Technical SEO Foundation</h3>
+      <ul>
+        <li>Core Web Vitals optimized (LCP under 1.5s)</li>
+        <li>Schema markup: LocalBusiness, Service, Review, FAQ</li>
+        <li>Mobile-first responsive architecture</li>
+        <li>Canonical URLs & crawl budget management</li>
+        <li>XML sitemaps & Google Search Console setup</li>
+      </ul>
+    </div>
+    <div class="seo-card">
+      <h3>AI Search Optimization</h3>
+      <ul>
+        <li>Google AI Overview structured content</li>
+        <li>ChatGPT / Perplexity citation optimization</li>
+        <li>Voice search FAQ pages ("best kitchen revamp near me")</li>
+        <li>Entity SEO — DHSREVAMP as an authority brand</li>
+        <li>E-E-A-T signals: expertise, experience, trust</li>
+      </ul>
+    </div>
+    <div class="seo-card">
+      <h3>Content Strategy</h3>
+      <ul>
+        <li>AI-powered weekly blog publishing</li>
+        <li>Project case studies with before/after photos</li>
+        <li>Seasonal content calendar (CA summer lawn care, etc.)</li>
+        <li>Link-building outreach to CA home publications</li>
+        <li>Video schema for project walkthrough content</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<div id="packages" style="background:var(--dark2); border-top:1px solid rgba(200,150,62,0.1);">
+  <div class="packages-section">
+    <p class="section-tag reveal">Investment Options</p>
+    <h2 class="section-title reveal">Choose Your<br>Growth Package.</h2>
+    <p class="section-sub reveal">Every package includes the core platform. Choose based on how aggressively you want to dominate California's renovation market.</p>
+
+    <div class="packages-grid reveal">
+      <!-- STARTER -->
+      <div class="package-card">
+        <div class="pkg-tier">Starter</div>
+        <div class="pkg-name">Foundation</div>
+        <div class="pkg-tagline">A professional online presence that captures leads and converts visitors.</div>
+        <div class="pkg-price">
+          <span class="price">$4,500</span><span class="period">one-time</span>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">+ $299/mo hosting & support</div>
+        </div>
+        <ul class="pkg-features">
+          <li>Custom-designed website (8–10 pages)</li>
+          <li>Mobile-first, Core Web Vitals optimized</li>
+          <li>Lead capture forms on every page</li>
+          <li>Google Business Profile setup</li>
+          <li>Basic local SEO (1 city)</li>
+          <li>Before/after portfolio gallery</li>
+          <li>Contact & quote request forms</li>
+          <li>Stripe payment link for deposits</li>
+          <li>Basic analytics dashboard</li>
+        </ul>
+        <button class="pkg-cta" onclick="selectPackage('Foundation')">Get Started</button>
+      </div>
+
+      <!-- GROWTH — FEATURED -->
+      <div class="package-card featured">
+        <div class="pkg-badge">MOST POPULAR</div>
+        <div class="pkg-tier">Growth</div>
+        <div class="pkg-name">Accelerator</div>
+        <div class="pkg-tagline">The complete AI-powered lead generation and CRM system.</div>
+        <div class="pkg-price">
+          <span class="price">$11,500</span><span class="period">one-time</span>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">+ $599/mo full-service support</div>
+        </div>
+        <ul class="pkg-features">
+          <li class="highlight">Everything in Foundation, plus:</li>
+          <li class="highlight">AI chatbot (trained on DHSREVAMP)</li>
+          <li>Multi-step lead qualification forms</li>
+          <li>Lead scoring & CRM dashboard</li>
+          <li>Automated email + SMS sequences</li>
+          <li>Local SEO (up to 5 cities)</li>
+          <li>Online deposit & invoice system</li>
+          <li>Digital contracts & eSign</li>
+          <li>Client portal access</li>
+          <li>AI content engine (weekly posts)</li>
+          <li>Review generation automation</li>
+          <li class="highlight">Instant quote estimator widget</li>
+        </ul>
+        <button class="pkg-cta" onclick="selectPackage('Accelerator')">Choose Accelerator</button>
+      </div>
+
+      <!-- DOMINATOR -->
+      <div class="package-card">
+        <div class="pkg-tier">Full Power</div>
+        <div class="pkg-name">Dominator</div>
+        <div class="pkg-tagline">Total California market domination. The unfair advantage.</div>
+        <div class="pkg-price">
+          <span class="price">$22,000</span><span class="period">one-time</span>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.3rem;">+ $999/mo full-service + SEO managed</div>
+        </div>
+        <ul class="pkg-features">
+          <li class="highlight">Everything in Accelerator, plus:</li>
+          <li class="highlight">AI Room Visualizer (photo upload)</li>
+          <li>City pages for entire California (20+)</li>
+          <li>Managed SEO & link building</li>
+          <li>AI Overview & ChatGPT optimization</li>
+          <li>Social media automation</li>
+          <li>Custom analytics & revenue reporting</li>
+          <li>Priority support & quarterly strategy calls</li>
+          <li class="highlight">Competitor monitoring dashboard</li>
+          <li>Video SEO setup & optimization</li>
+        </ul>
+        <button class="pkg-cta" onclick="selectPackage('Dominator')">Go All In</button>
+      </div>
+    </div>
+
+    <!-- COMPARISON NOTE -->
+    <div style="margin-top:2.5rem; background:rgba(200,150,62,0.06); border:1px solid rgba(200,150,62,0.15); padding:1.5rem 2rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;" class="reveal">
+      <div style="font-size:1.5rem;">💡</div>
+      <div>
+        <div style="font-size:0.85rem; font-weight:500; margin-bottom:0.3rem;">The Accelerator pays for itself with 1–2 additional jobs per month.</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Average kitchen revamp in California: $38,000. Average lawn revamp: $12,000. One extra lead per month from SEO? Your investment is covered in weeks.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROI CALCULATOR -->
+<div class="roi-section" id="roi">
+  <div class="roi-inner">
+    <p class="section-tag reveal">ROI Calculator</p>
+    <h2 class="section-title reveal">See Your Return<br>in Real Numbers.</h2>
+
+    <div class="roi-grid">
+      <div class="roi-controls reveal">
+        <div class="roi-slider-group">
+          <label>Monthly website visitors <span id="lbl-visitors">500</span></label>
+          <input type="range" min="100" max="5000" value="500" step="100" oninput="updateROI()">
+        </div>
+        <div class="roi-slider-group">
+          <label>Lead conversion rate <span id="lbl-rate">3</span>%</label>
+          <input type="range" min="1" max="15" value="3" oninput="updateROI()">
+        </div>
+        <div class="roi-slider-group">
+          <label>Close rate on leads <span id="lbl-close">40</span>%</label>
+          <input type="range" min="10" max="90" value="40" oninput="updateROI()">
+        </div>
+        <div class="roi-slider-group">
+          <label>Avg project value <span id="lbl-value">$32,000</span></label>
+          <input type="range" min="5000" max="100000" value="32000" step="1000" oninput="updateROI()">
+        </div>
+      </div>
+
+      <div class="roi-result reveal">
+        <div class="roi-metric">
+          <div class="roi-metric-label">Monthly Leads Generated</div>
+          <div class="roi-metric-value" id="roi-leads">15</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label">Projects Closed / Month</div>
+          <div class="roi-metric-value" id="roi-projects">6</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label">Monthly Revenue Added</div>
+          <div class="roi-metric-value green" id="roi-revenue">$192,000</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-label">Payback Period (Accelerator)</div>
+          <div class="roi-metric-value" id="roi-payback" style="font-size:1.4rem;">< 1 Month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section>
+  <p class="section-tag reveal">Delivery Plan</p>
+  <h2 class="section-title reveal">From Zero to Live<br>in 6 Weeks.</h2>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">WK 1–2</div>
+      <div class="timeline-info">
+        <h4>Discovery & Strategy</h4>
+        <p>Brand review, competitor analysis, keyword research, California market positioning. Content gathering, photography brief, sitemap finalization.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">WK 2–3</div>
+      <div class="timeline-info">
+        <h4>Design & Development</h4>
+        <p>Custom design system, full platform build, portfolio gallery, lead forms, CRM integration, payment setup, AI chatbot training begins.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">WK 4</div>
+      <div class="timeline-info">
+        <h4>AI & Automation Setup</h4>
+        <p>Chatbot trained on DHSREVAMP data, email/SMS sequences configured, lead scoring calibrated, review automation tested.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">WK 5</div>
+      <div class="timeline-info">
+        <h4>SEO Launch & Submission</h4>
+        <p>All pages optimized, schema markup deployed, Google Business synced, site submitted to Search Console, local directories updated.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">WK 6</div>
+      <div class="timeline-info">
+        <h4>Live & Monitoring</h4>
+        <p>Full QA testing, Daniel trained on dashboard, analytics live, first monthly report scheduled. DHSREVAMP is open for digital business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>Ready to Revamp<br><span style="color:var(--gold);">Your Business?</span></h2>
+  <p>Let's build the platform that makes DHSREVAMP the most recognized home revamp brand in California. Your competitors are still using Wix.</p>
+  <div class="actions">
+    <button class="btn-primary" onclick="showContact()">Book a Discovery Call</button>
+    <button class="btn-ghost" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Review Packages</button>
+  </div>
+
+  <div id="contact-form" style="display:none; margin-top:3rem; background:var(--dark2); border:1px solid rgba(200,150,62,0.2); padding:2.5rem; max-width:500px; margin-left:auto; margin-right:auto; position:relative; animation:fadeUp 0.4s ease;">
+    <h3 style="font-family:'Playfair Display',serif; margin-bottom:1.5rem; font-size:1.3rem;">Book Your Discovery Call</h3>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <input type="text" placeholder="Your name" style="background:rgba(200,150,62,0.04); border:1px solid rgba(200,150,62,0.2); color:var(--text); padding:0.9rem 1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none;" onfocus="this.style.borderColor='rgba(200,150,62,0.6)'" onblur="this.style.borderColor='rgba(200,150,62,0.2)'">
+      <input type="email" placeholder="Email address" style="background:rgba(200,150,62,0.04); border:1px solid rgba(200,150,62,0.2); color:var(--text); padding:0.9rem 1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none;" onfocus="this.style.borderColor='rgba(200,150,62,0.6)'" onblur="this.style.borderColor='rgba(200,150,62,0.2)'">
+      <input type="tel" placeholder="Phone number" style="background:rgba(200,150,62,0.04); border:1px solid rgba(200,150,62,0.2); color:var(--text); padding:0.9rem 1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none;" onfocus="this.style.borderColor='rgba(200,150,62,0.6)'" onblur="this.style.borderColor='rgba(200,150,62,0.2)'">
+      <select style="background:var(--dark2); border:1px solid rgba(200,150,62,0.2); color:var(--text); padding:0.9rem 1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; cursor:pointer;">
+        <option value="">Interested package...</option>
+        <option>Foundation — $4,500</option>
+        <option>Accelerator — $11,500 (Most Popular)</option>
+        <option>Dominator — $22,000</option>
+      </select>
+      <button onclick="submitForm()" style="background:var(--gold); color:var(--dark); border:none; padding:1rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">CONFIRM BOOKING →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>DHSREVAMP · Proposal prepared by <strong><a href="http://builder-ai.dev/" target="_blank" style="color:var(--gold);text-decoration:none;">BUILDER-AI</a></strong> · California, 2026 · Confidential — for Daniel Sim only</p>
+</footer>
+
+<style>
+/* ===== FLOATING CHATBOT ===== */
+#float-chat-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10000;
+  width: 62px; height: 62px;
+  background: var(--gold);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(200,150,62,0.45), 0 2px 8px rgba(0,0,0,0.4);
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  flex-direction: column;
+  gap: 3px;
+}
+#float-chat-btn:hover { transform: scale(1.1) translateY(-2px); background: var(--gold-light); box-shadow: 0 14px 44px rgba(200,150,62,0.55); }
+#float-chat-btn .chat-icon { font-size: 1.5rem; transition: all 0.3s; }
+#float-chat-btn .chat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.38rem;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* pulse ring */
+#float-chat-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(200,150,62,0.4);
+  animation: chatRingPulse 2.5s ease-out infinite;
+}
+@keyframes chatRingPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* unread badge */
+#chat-badge {
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 18px; height: 18px;
+  background: #E84040;
+  border-radius: 50%;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  border: 2px solid var(--dark);
+  animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes badgePop { from{transform:scale(0)} to{transform:scale(1)} }
+
+/* chat panel */
+#float-chat-panel {
+  position: fixed;
+  bottom: 6.5rem;
+  right: 2rem;
+  z-index: 9999;
+  width: 360px;
+  max-height: 540px;
+  display: flex; flex-direction: column;
+  background: var(--dark2);
+  border: 1px solid rgba(200,150,62,0.25);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 4px 24px rgba(200,150,62,0.12);
+  transform: scale(0.85) translateY(20px);
+  transform-origin: bottom right;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+#float-chat-panel.open {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.fcp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(135deg, rgba(200,150,62,0.12) 0%, transparent 80%);
+  border-bottom: 1px solid rgba(200,150,62,0.15);
+  flex-shrink: 0;
+}
+.fcp-header-left { display: flex; align-items: center; gap: 0.8rem; }
+.fcp-avatar {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  position: relative;
+}
+.fcp-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 1px; right: 1px;
+  width: 9px; height: 9px;
+  background: #4CBB6B;
+  border-radius: 50%;
+  border: 2px solid var(--dark2);
+}
+.fcp-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.fcp-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-top: 1px;
+}
+.fcp-powered {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-align: right;
+  line-height: 1.5;
+}
+.fcp-powered a { color: var(--gold); text-decoration: none; }
+.fcp-powered a:hover { text-decoration: underline; }
+.fcp-close {
+  background: none; border: none; color: var(--text-muted);
+  font-size: 1.1rem; cursor: pointer; padding: 0.2rem 0.4rem;
+  transition: color 0.2s; margin-left: 0.5rem;
+}
+.fcp-close:hover { color: var(--text); }
+
+.fcp-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.9rem;
+  scroll-behavior: smooth;
+}
+.fcp-messages::-webkit-scrollbar { width: 3px; }
+.fcp-messages::-webkit-scrollbar-thumb { background: rgba(200,150,62,0.2); }
+
+.fcp-msg {
+  display: flex;
+  gap: 0.6rem;
+  animation: fcpMsgIn 0.3s ease;
+}
+@keyframes fcpMsgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+.fcp-msg.user { flex-direction: row-reverse; }
+
+.fcp-msg-avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; font-family: 'Space Mono', monospace;
+  flex-shrink: 0;
+}
+.fcp-msg-avatar.bot { background: rgba(200,150,62,0.2); color: var(--gold); }
+.fcp-msg-avatar.user-av { background: rgba(74,124,89,0.25); color: #7CBF95; }
+
+.fcp-bubble {
+  max-width: 78%;
+  padding: 0.7rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  font-weight: 300;
+  border-radius: 2px;
+}
+.fcp-bubble.bot {
+  background: rgba(200,150,62,0.07);
+  border: 1px solid rgba(200,150,62,0.12);
+  color: var(--text);
+}
+.fcp-bubble.user {
+  background: rgba(74,124,89,0.1);
+  border: 1px solid rgba(74,124,89,0.2);
+  color: #B8D4C0;
+}
+
+.fcp-typing {
+  display: flex; gap: 0.6rem; align-items: center;
+  animation: fcpMsgIn 0.3s ease;
+}
+.fcp-typing-dots {
+  background: rgba(200,150,62,0.07);
+  border: 1px solid rgba(200,150,62,0.12);
+  padding: 0.7rem 1rem;
+  display: flex; gap: 4px; align-items: center;
+}
+.fcp-typing-dots span {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: typingDot 1.2s infinite;
+  opacity: 0.5;
+}
+.fcp-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.fcp-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px);opacity:1} }
+
+.fcp-quick-replies {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  padding: 0 1.2rem 0.8rem;
+  flex-shrink: 0;
+}
+.fcp-qr {
+  background: transparent;
+  border: 1px solid rgba(200,150,62,0.25);
+  color: var(--gold);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.fcp-qr:hover { background: rgba(200,150,62,0.12); border-color: rgba(200,150,62,0.5); }
+
+.fcp-input-area {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(200,150,62,0.12);
+  flex-shrink: 0;
+}
+.fcp-input {
+  flex: 1;
+  background: rgba(200,150,62,0.03);
+  border: none;
+  border-right: 1px solid rgba(200,150,62,0.12);
+  color: var(--text);
+  padding: 0.85rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+}
+.fcp-input::placeholder { color: var(--text-muted); }
+.fcp-send {
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  padding: 0.85rem 1.2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 700;
+}
+.fcp-send:hover { background: var(--gold-light); }
+
+@media (max-width: 480px) {
+  #float-chat-panel { width: calc(100vw - 2rem); right: 1rem; bottom: 5.5rem; }
+  #float-chat-btn { right: 1rem; bottom: 1rem; }
+}
+</style>
+
+<!-- FLOATING CHAT BUTTON -->
+<button id="float-chat-btn" onclick="toggleFloatChat()" aria-label="Open DHSREVAMP AI Chat">
+  <span class="chat-icon">💬</span>
+  <span class="chat-label">AI Chat</span>
+  <div id="chat-badge">1</div>
+</button>
+
+<!-- FLOATING CHAT PANEL -->
+<div id="float-chat-panel" role="dialog" aria-label="AI Chat with DHSREVAMP">
+  <div class="fcp-header">
+    <div class="fcp-header-left">
+      <div class="fcp-avatar">🏠</div>
+      <div>
+        <div class="fcp-name">DHSREVAMP AI</div>
+        <div class="fcp-sub">● ONLINE · California Home Experts</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.3rem;">
+      <div class="fcp-powered">Powered by<br><a href="http://builder-ai.dev/" target="_blank">BUILDER-AI</a></div>
+      <button class="fcp-close" onclick="toggleFloatChat()" aria-label="Close chat">✕</button>
+    </div>
+  </div>
+
+  <div class="fcp-messages" id="fcp-chat-body">
+    <div class="fcp-msg">
+      <div class="fcp-msg-avatar bot">AI</div>
+      <div class="fcp-bubble bot">👋 Hi! I'm the DHSREVAMP AI assistant. Whether it's a kitchen remodel, living room refresh, or full home transformation — I'm here to help. What can I do for you today?</div>
+    </div>
+  </div>
+
+  <div class="fcp-quick-replies" id="fcp-qr-area">
+    <button class="fcp-qr" onclick="fcpQuickReply('Kitchen remodel')">🍳 Kitchen</button>
+    <button class="fcp-qr" onclick="fcpQuickReply('Lawn & outdoor')">🌿 Lawn</button>
+    <button class="fcp-qr" onclick="fcpQuickReply('Living room revamp')">🛋 Living Room</button>
+    <button class="fcp-qr" onclick="fcpQuickReply('How much does it cost?')">💰 Pricing</button>
+    <button class="fcp-qr" onclick="fcpQuickReply('Book a free consultation')">📅 Book Call</button>
+  </div>
+
+  <div class="fcp-input-area">
+    <input class="fcp-input" id="fcp-input" type="text" placeholder="Ask about kitchens, pricing, timeline…" onkeydown="if(event.key==='Enter')fcpSend()">
+    <button class="fcp-send" onclick="fcpSend()">SEND →</button>
+  </div>
+</div>
+
+<script>
+// TAB SWITCHING
+function showTab(tab) {
+  document.querySelectorAll('.ftab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ROI CALCULATOR
+function updateROI() {
+  const sliders = document.querySelectorAll('.roi-controls input[type=range]');
+  const visitors = parseInt(sliders[0].value);
+  const rate = parseInt(sliders[1].value);
+  const close = parseInt(sliders[2].value);
+  const value = parseInt(sliders[3].value);
+
+  document.getElementById('lbl-visitors').textContent = visitors.toLocaleString();
+  document.getElementById('lbl-rate').textContent = rate;
+  document.getElementById('lbl-close').textContent = close;
+  document.getElementById('lbl-value').textContent = '$' + value.toLocaleString();
+
+  const leads = Math.round(visitors * rate / 100);
+  const projects = Math.round(leads * close / 100);
+  const revenue = projects * value;
+  const payback = revenue > 0 ? (11500 / revenue).toFixed(1) : '∞';
+
+  document.getElementById('roi-leads').textContent = leads;
+  document.getElementById('roi-projects').textContent = projects;
+  document.getElementById('roi-revenue').textContent = '$' + revenue.toLocaleString();
+  document.getElementById('roi-payback').textContent = parseFloat(payback) < 1 ? '< 1 Month' : payback + ' Months';
+}
+
+// DEMO CHAT (Tab AI)
+const demoResponses = [
+  "That sounds like a great project! DHSREVAMP specializes in full kitchen transformations across California. We handle everything from design to completion. Can I get your zip code so Daniel can confirm service availability?",
+  "Perfect — we're active in that area! Kitchen revamps typically run 2–4 weeks depending on scope. We can schedule a free consultation this week. Would morning or afternoon work better?",
+  "Excellent! I'll send you a confirmation. Expect a call from Daniel within the next hour. In the meantime, browse our kitchen portfolio at dhsrevamp.com/portfolio — some incredible before/afters there!"
+];
+let demoIdx = 0;
+
+function sendDemo() {
+  const input = document.getElementById('demo-input');
+  const chat = document.getElementById('demo-chat');
+  if (!input.value.trim()) return;
+  
+  chat.innerHTML += `<div class="chat-msg"><div class="chat-avatar user">U</div><div class="chat-bubble">${input.value}</div></div>`;
+  input.value = '';
+  
+  setTimeout(() => {
+    const resp = demoResponses[demoIdx % demoResponses.length];
+    chat.innerHTML += `<div class="chat-msg"><div class="chat-avatar ai">AI</div><div class="chat-bubble ai-bubble">${resp}</div></div>`;
+    demoIdx++;
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+  
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// MAIN CHAT
+const mainResponses = {
+  'kitchen': "Great question! Our kitchen revamps in California typically range from $18,000–$65,000 depending on scope. We handle full gut-and-rebuild or targeted updates. Most projects complete in 2–4 weeks. Want to get a free estimate? 🍳",
+  'lawn': "Lawn transformations are one of our most popular services — California homeowners love outdoor living! Projects range from $8,000–$25,000. We do hardscaping, grass, irrigation, lighting, and full landscape design. Interested in a quote? 🌿",
+  'living room': "Beautiful living room revamps! We specialize in open-concept conversions, flooring upgrades, built-ins, and full furniture + design packages. Typically $12,000–$40,000. Can I get you a free consultation with Daniel? 🛋",
+  'price': "Our services range from $8,000 for targeted updates to $150,000+ for whole-home transformations. The best way to get an accurate number is our free 30-minute consultation. Want to book one? 💰",
+  'how long': "Most projects take 2–6 weeks depending on scope. Kitchen: 2–4 weeks. Full home: 6–12 weeks. We coordinate everything so you're never left waiting. 📅",
+  'california': "DHSREVAMP serves all major California markets — Los Angeles, San Diego, San Francisco, Sacramento, Orange County, and surrounding areas. Where are you located? 📍",
+  'default': "Great question! I'd love to connect you with Daniel at DHSREVAMP for a free 30-minute consultation. He can give you a detailed breakdown based on your specific project. Want to book a call? Or ask me anything about our services! 😊"
+};
+
+function sendMain() {
+  const input = document.getElementById('main-input');
+  const chat = document.getElementById('main-chat');
+  const msg = input.value.toLowerCase().trim();
+  if (!msg) return;
+
+  chat.innerHTML += `<div class="chat-msg"><div class="chat-avatar user">U</div><div class="chat-bubble">${input.value}</div></div>`;
+  input.value = '';
+
+  let resp = mainResponses.default;
+  for (const key in mainResponses) {
+    if (msg.includes(key)) { resp = mainResponses[key]; break; }
+  }
+
+  setTimeout(() => {
+    chat.innerHTML += `<div class="chat-msg"><div class="chat-avatar ai">AI</div><div class="chat-bubble ai-bubble">${resp}</div></div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 700);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// PACKAGE SELECTION
+function selectPackage(name) {
+  document.getElementById('packages').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    document.querySelector('.final-cta').scrollIntoView({behavior:'smooth'});
+    showContact();
+    // Pre-select in dropdown
+    const sel = document.querySelector('#contact-form select');
+    for (let opt of sel.options) {
+      if (opt.value && opt.value.includes(name)) { sel.value = opt.value; break; }
+    }
+  }, 800);
+}
+
+function showContact() {
+  const form = document.getElementById('contact-form');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  if (form.style.display === 'block') {
+    setTimeout(() => form.scrollIntoView({behavior:'smooth', block:'center'}), 100);
+  }
+}
+
+function submitForm() {
+  const form = document.getElementById('contact-form');
+  form.innerHTML = `
+    <div style="text-align:center; padding:2rem;">
+      <div style="font-size:3rem; margin-bottom:1rem;">✅</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); margin-bottom:0.8rem;">You're booked, Daniel!</h3>
+      <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.7;">We'll be in touch within 24 hours to confirm your discovery call. Can't wait to build something incredible for DHSREVAMP.</p>
+    </div>`;
+}
+
+// COUNTER ANIMATION ON HERO STATS
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.5s';
+      el.style.opacity = '1';
+    }, 1000);
+  });
+}
+
+animateCounters();
+updateROI();
+
+// ===== FLOATING CHATBOT =====
+let floatChatOpen = false;
+
+const fcpKnowledge = {
+  kitchen: "Great choice! Kitchen revamps are our most popular service. California projects typically range from **$18,000–$65,000** depending on scope — full gut-and-rebuild, cabinet refacing, countertops, flooring, and more. Most kitchens take **2–4 weeks**. Want a free estimate from Daniel? 🍳",
+  lawn: "Love it! Outdoor living is HUGE in California right now. DHSREVAMP handles full landscape design — hardscaping, sod, irrigation, lighting, fire features. Projects start around **$8,000** and go to $25,000+. Want to book a site visit? 🌿",
+  'living room': "Living room revamps are transformative! We do open-concept conversions, flooring, built-ins, full furniture + design packages. Typical range: **$12,000–$40,000**. We can have a designer concept ready in 48 hours. Want to see some before/afters? 🛋",
+  bathroom: "Bathroom remodels are one of the highest ROI investments in California. DHSREVAMP handles full tile work, fixtures, vanities, walk-in showers, and custom storage. Typically **$9,000–$30,000**. 3–5 week timeline. Want a free walkthrough quote? 🚿",
+  price: "Our services range from **$8,000** for targeted updates to **$150,000+** for full home transformations. The best first step is a free 30-minute consultation — Daniel will walk your space and give you a real number, no pressure. Want to book? 💰",
+  cost: "Our services range from **$8,000** for targeted updates to **$150,000+** for full home transformations. The best first step is a free 30-minute consultation — Daniel will walk your space and give you a real number, no pressure. Want to book? 💰",
+  'how long': "Most projects: Kitchen 2–4 wks · Bathroom 3–5 wks · Living Room 2–3 wks · Full Home 6–12 wks. We coordinate all trades so there's zero chaos on your end. 📅",
+  timeline: "Most projects: Kitchen 2–4 wks · Bathroom 3–5 wks · Living Room 2–3 wks · Full Home 6–12 wks. We coordinate all trades so there's zero chaos on your end. 📅",
+  book: "Awesome! Daniel is available for free 30-minute consultations this week. Just leave your name + number and he'll confirm a time — usually within the hour. You can also scroll to the booking form at the bottom of this page. 📅",
+  consult: "Awesome! Daniel is available for free 30-minute consultations this week. Just leave your name + number and he'll confirm a time — usually within the hour. You can also scroll to the booking form at the bottom of this page. 📅",
+  california: "DHSREVAMP serves all major California markets — **Los Angeles, San Diego, San Francisco, Sacramento, Orange County, Inland Empire** and surrounding areas. Where are you located? 📍",
+  'los angeles': "Great — LA is one of our most active markets! With median home values pushing $900K+, revamps in LA have exceptional ROI. Daniel can be in your area for a free consultation within a few days. 🏡",
+  'san diego': "San Diego is a great market for home revamps — strong property values and an outdoor-friendly lifestyle means kitchens + outdoor spaces are extremely popular. Daniel can schedule a site visit soon. 🌊",
+  warranty: "DHSREVAMP backs all work with a **2-year craftsmanship warranty** on labour and passes through all manufacturer warranties on materials. We don't disappear after the project — Daniel is always reachable. ✅",
+  guarantee: "DHSREVAMP backs all work with a **2-year craftsmanship warranty** on labour and passes through all manufacturer warranties on materials. We don't disappear after the project — Daniel is always reachable. ✅",
+  default: "Great question! I'd love to get you connected with Daniel at DHSREVAMP. He can give you a detailed breakdown for your specific project in a free 30-min consultation. Want to book, or is there something specific I can help with? 😊"
+};
+
+function floatChatReply(userMsg) {
+  const msg = userMsg.toLowerCase();
+  for (const key in fcpKnowledge) {
+    if (msg.includes(key)) return fcpKnowledge[key];
+  }
+  return fcpKnowledge.default;
+}
+
+function fcpAppendMsg(text, role) {
+  const body = document.getElementById('fcp-chat-body');
+  const div = document.createElement('div');
+  div.className = 'fcp-msg' + (role === 'user' ? ' user' : '');
+  const avClass = role === 'user' ? 'user-av' : 'bot';
+  const avText = role === 'user' ? 'U' : 'AI';
+  // Simple markdown bold
+  const html = text.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--gold)">$1</strong>');
+  div.innerHTML = `<div class="fcp-msg-avatar ${avClass}">${avText}</div><div class="fcp-bubble ${role === 'user' ? 'user' : 'bot'}">${html}</div>`;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function fcpShowTyping() {
+  const body = document.getElementById('fcp-chat-body');
+  const div = document.createElement('div');
+  div.className = 'fcp-typing'; div.id = 'fcp-typing-indicator';
+  div.innerHTML = `<div class="fcp-msg-avatar bot">AI</div><div class="fcp-typing-dots"><span></span><span></span><span></span></div>`;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function fcpRemoveTyping() {
+  const el = document.getElementById('fcp-typing-indicator');
+  if (el) el.remove();
+}
+
+function fcpSend() {
+  const inp = document.getElementById('fcp-input');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  fcpAppendMsg(msg, 'user');
+  // hide quick replies after first message
+  document.getElementById('fcp-qr-area').style.display = 'none';
+  fcpShowTyping();
+  setTimeout(() => {
+    fcpRemoveTyping();
+    fcpAppendMsg(floatChatReply(msg), 'bot');
+  }, 850 + Math.random() * 400);
+}
+
+function fcpQuickReply(text) {
+  document.getElementById('fcp-input').value = text;
+  fcpSend();
+}
+
+function toggleFloatChat() {
+  floatChatOpen = !floatChatOpen;
+  const panel = document.getElementById('float-chat-panel');
+  const badge = document.getElementById('chat-badge');
+  const icon = document.querySelector('#float-chat-btn .chat-icon');
+  if (floatChatOpen) {
+    panel.classList.add('open');
+    if (badge) badge.remove();
+    icon.textContent = '✕';
+    document.getElementById('fcp-input').focus();
+  } else {
+    panel.classList.remove('open');
+    icon.textContent = '💬';
+  }
+}
+</script>
+
+</body>
+</html>
